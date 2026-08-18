@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Training Chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --court:#241640;
+    --court-deep:#170C2C;
+    --panel:#ffffff;
+    --panel-2:#FBF6FF;
+    --pink:#FF2E86;
+    --orange:#FF7A1F;
+    --gold:#FFC736;
+    --ink:#1C1030;
+    --muted:#7A6A96;
+    --line:#EAE0F5;
+    --skill:#FF7A1F;
+    --skill-soft:#FFF1E6;
+    --strength:#B23CFF;
+    --strength-soft:#F5E9FF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 600px at 15% -5%, #3A2168 0%, transparent 55%),
+      radial-gradient(900px 500px at 110% 10%, #4a1e5c 0%, transparent 50%),
+      var(--court);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:22px 18px 70px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    border-radius:26px;
+    padding:30px 28px 26px;
+    background:linear-gradient(150deg,#31215c 0%,#241640 60%,#2c1550 100%);
+    border:1px solid rgba(255,255,255,.10);
+    overflow:hidden;
+    box-shadow:0 24px 50px -24px rgba(0,0,0,.6);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(280px 280px at 88% -20%, rgba(255,122,31,.45), transparent 70%),
+      radial-gradient(260px 260px at 105% 120%, rgba(255,46,134,.4), transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    position:relative;font-weight:900;letter-spacing:.22em;text-transform:uppercase;
+    font-size:.72rem;color:var(--gold);margin:0 0 8px;
+  }
+  .namewrap{position:relative;display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap;}
+  .name{
+    font-family:'Anton',sans-serif;font-weight:400;
+    font-size:clamp(3rem,12vw,5.4rem);line-height:.9;letter-spacing:.01em;
+    color:#fff;text-transform:uppercase;margin:0;
+    background:linear-gradient(90deg,#fff 0%,#ffd9a6 55%,var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    cursor:text;outline:none;border-radius:8px;
+  }
+  .name:focus{box-shadow:0 0 0 3px rgba(255,199,54,.6);-webkit-text-fill-color:#fff;background:none;}
+  .apos{
+    font-family:'Anton',sans-serif;font-size:clamp(2.2rem,8vw,3.6rem);
+    color:var(--pink);line-height:.9;
+  }
+  .subtitle{
+    font-family:'Anton',sans-serif;text-transform:uppercase;
+    font-size:clamp(1.4rem,6vw,2.4rem);color:#fff;letter-spacing:.03em;
+    line-height:.9;margin:2px 0 0;
+  }
+  .editnote{position:relative;font-size:.72rem;color:rgba(255,255,255,.5);font-weight:700;margin-top:6px;}
+
+  /* quote in hero */
+  .qcard{
+    position:relative;margin-top:22px;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.14);border-radius:18px;
+    padding:18px 20px;min-height:96px;display:flex;flex-direction:column;justify-content:center;
+  }
+  .qmark{font-family:'Anton',sans-serif;color:var(--pink);font-size:2.4rem;line-height:0;position:absolute;top:22px;left:16px;opacity:.55;}
+  .qtext{color:#fff;font-weight:800;font-size:clamp(1.05rem,2.6vw,1.35rem);line-height:1.35;padding-left:26px;transition:opacity .4s;}
+  .qauthor{color:var(--gold);font-weight:900;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem;margin-top:10px;padding-left:26px;transition:opacity .4s;}
+  .qnext{
+    position:absolute;right:14px;bottom:14px;border:none;cursor:pointer;
+    background:var(--pink);color:#fff;font-family:'Nunito';font-weight:900;
+    border-radius:999px;padding:7px 16px;font-size:.8rem;box-shadow:0 6px 16px -6px rgba(255,46,134,.9);
+  }
+  .qnext:active{transform:translateY(1px);}
+
+  /* ---------- SCOREBOARD ---------- */
+  .board{
+    margin-top:16px;display:grid;grid-template-columns:1fr;gap:14px;
+  }
+  @media(min-width:640px){.board{grid-template-columns:1fr;}}
+  .scorepanel{
+    background:linear-gradient(160deg,#1b1030,#2a173f);
+    border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:20px 22px;
+    box-shadow:0 20px 44px -26px rgba(0,0,0,.7);
+  }
+  .scoretop{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .bignum{
+    font-family:'Anton',sans-serif;font-size:clamp(3.4rem,15vw,5.6rem);line-height:.8;
+    color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.25);
+  }
+  .bignum small{font-size:.32em;color:rgba(255,255,255,.55);font-family:'Anton';margin-left:.15em;}
+  .boardlabel{font-family:'Anton';text-transform:uppercase;color:#fff;font-size:1rem;letter-spacing:.12em;line-height:1.1;}
+  .boardlabel span{color:var(--orange);display:block;font-size:.7rem;letter-spacing:.18em;margin-top:2px;}
+  .goalstate{
+    text-align:right;font-weight:900;text-transform:uppercase;font-size:.8rem;letter-spacing:.06em;
+    color:rgba(255,255,255,.7);
+  }
+  .goalstate b{color:var(--pink);}
+  .meter{margin-top:16px;height:20px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.1);}
+  .meterfill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--orange),var(--pink) 70%,var(--gold));transition:width .55s cubic-bezier(.34,1.3,.6,1);box-shadow:0 0 18px rgba(255,122,31,.6);}
+  .goalflag{position:absolute;top:-4px;bottom:-4px;left:75%;width:2px;background:var(--gold);}
+  .goalflag::after{content:"75";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:'Anton';font-size:.7rem;color:var(--gold);}
+
+  /* ---------- SECTIONS ---------- */
+  section{margin-top:34px;}
+  .sechead{display:flex;align-items:center;gap:12px;margin:0 2px 14px;}
+  .sechead h2{
+    font-family:'Anton',sans-serif;text-transform:uppercase;color:#fff;
+    font-size:clamp(1.5rem,5vw,2.1rem);margin:0;letter-spacing:.02em;
+  }
+  .sechead .dot{width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(255,46,134,.25);flex:none;}
+  .sechint{color:rgba(255,255,255,.6);font-weight:700;font-size:.85rem;margin:-6px 2px 16px;}
+
+  .grid{display:grid;gap:16px;grid-template-columns:1fr;}
+  @media(min-width:660px){.grid.two{grid-template-columns:1fr 1fr;}}
+  @media(min-width:660px){.grid.three{grid-template-columns:1fr 1fr;}}
+  @media(min-width:900px){.grid.three{grid-template-columns:1fr 1fr 1fr;}}
+
+  .card{
+    background:var(--panel);border-radius:20px;padding:18px 18px 14px;
+    box-shadow:0 16px 34px -22px rgba(0,0,0,.5);position:relative;overflow:hidden;
+    border-top:6px solid var(--skill);
+  }
+  .card.strength{border-top-color:var(--strength);}
+  .cardtag{
+    display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:.72rem;
+    text-transform:uppercase;letter-spacing:.1em;color:var(--skill);
+    background:var(--skill-soft);border-radius:999px;padding:5px 11px;margin-bottom:4px;
+  }
+  .card.strength .cardtag{color:var(--strength);background:var(--strength-soft);}
+  .cardday{font-family:'Anton';text-transform:uppercase;font-size:1.6rem;color:var(--ink);line-height:.95;margin:6px 0 4px;}
+  .cardprog{font-weight:800;font-size:.78rem;color:var(--muted);margin-bottom:10px;}
+  .cardprog b{color:var(--skill);}
+  .card.strength .cardprog b{color:var(--strength);}
+
+  ul.drills{list-style:none;margin:0;padding:0;}
+  ul.drills li{margin:0;}
+  .drill{
+    display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+    background:none;border:none;cursor:pointer;padding:9px 6px;border-radius:12px;
+    font-family:'Nunito';font-size:.98rem;font-weight:700;color:var(--ink);
+    transition:background .15s;
+  }
+  .drill:hover{background:var(--panel-2);}
+  .box{
+    flex:none;width:26px;height:26px;border-radius:8px;border:2.5px solid var(--skill);
+    background:#fff;display:flex;align-items:center;justify-content:center;margin-top:1px;
+    transition:transform .12s,background .15s;
+  }
+  .card.strength .box{border-color:var(--strength);}
+  .box svg{width:15px;height:15px;stroke:#fff;stroke-width:3.5;fill:none;opacity:0;transition:opacity .15s;stroke-linecap:round;stroke-linejoin:round;}
+  .drill.done .box{background:var(--skill);transform:scale(1.05);}
+  .card.strength .drill.done .box{background:var(--strength);}
+  .drill.done .box svg{opacity:1;}
+  .drill.done .dtext{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px;}
+  .dtext{line-height:1.3;}
+  .dtext small{display:block;font-weight:700;color:var(--muted);font-size:.8rem;text-decoration:none;}
+
+  /* ---------- POINTS TRACKER ---------- */
+  .trackcard{
+    background:var(--panel);border-radius:22px;padding:8px 6px 14px;
+    box-shadow:0 16px 34px -22px rgba(0,0,0,.5);overflow-x:auto;
+  }
+  table.track{border-collapse:collapse;width:100%;min-width:560px;}
+  table.track th,table.track td{padding:9px 8px;text-align:center;}
+  table.track thead th{
+    font-family:'Nunito';font-weight:900;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--muted);border-bottom:2px solid var(--line);
+  }
+  table.track thead th:first-child{text-align:left;padding-left:16px;}
+  table.track tbody th{
+    text-align:left;padding-left:16px;font-family:'Anton';text-transform:uppercase;
+    font-size:1.05rem;color:var(--ink);font-weight:400;
+  }
+  table.track tbody tr{border-bottom:1px solid var(--line);}
+  table.track tbody tr:last-child{border-bottom:none;}
+  .pips{display:inline-flex;gap:5px;}
+  .pip{
+    width:19px;height:19px;border-radius:50%;border:2px solid var(--line);background:#fff;
+    cursor:pointer;padding:0;transition:transform .1s,background .15s,border-color .15s;
+  }
+  .pip:hover{transform:scale(1.15);}
+  .pip.on{background:linear-gradient(180deg,var(--orange),var(--pink));border-color:transparent;box-shadow:0 3px 8px -3px rgba(255,46,134,.7);}
+  .daytot{font-family:'Anton';font-size:1.15rem;color:var(--pink);}
+  .daytot small{font-family:'Nunito';font-weight:800;color:var(--muted);font-size:.7rem;}
+
+  /* ---------- NOTES ---------- */
+  .notecard{background:var(--panel);border-radius:20px;padding:18px;box-shadow:0 16px 34px -22px rgba(0,0,0,.5);}
+  .notegrid{display:grid;gap:14px;grid-template-columns:1fr;}
+  @media(min-width:620px){.notegrid{grid-template-columns:1fr 1fr;}}
+  .note label{display:block;font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.72rem;color:var(--muted);margin-bottom:6px;}
+  .note label .em{color:var(--pink);}
+  .note input{
+    width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 13px;
+    font-family:'Nunito';font-weight:700;font-size:.95rem;color:var(--ink);background:var(--panel-2);
+  }
+  .note input:focus{outline:none;border-color:var(--orange);background:#fff;}
+
+  /* ---------- BELIEVE WALL ---------- */
+  .believe{
+    background:linear-gradient(150deg,#2c1550,#241640);border-radius:22px;padding:22px 20px;
+    border:1px solid rgba(255,255,255,.1);
+  }
+  .chant{text-align:center;margin:0 0 18px;}
+  .chant span{
+    font-family:'Anton';text-transform:uppercase;color:var(--gold);font-size:clamp(1.1rem,4vw,1.7rem);
+    letter-spacing:.06em;display:inline-block;margin:0 .35em;
+  }
+  .chant span:nth-child(even){color:var(--pink);}
+  .wall{columns:2;column-gap:14px;}
+  @media(max-width:560px){.wall{columns:1;}}
+  .believeq{
+    break-inside:avoid;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+    border-radius:14px;padding:14px 15px;margin:0 0 14px;
+  }
+  .believeq p{margin:0;color:#fff;font-weight:700;font-size:.95rem;line-height:1.4;}
+  .believeq .who{display:block;margin-top:9px;color:var(--gold);font-weight:900;text-transform:uppercase;font-size:.72rem;letter-spacing:.06em;}
+
+  /* ---------- FOOTER / RESET ---------- */
+  .footer{margin-top:34px;display:flex;justify-content:center;}
+  .reset{
+    background:none;border:2px solid rgba(255,255,255,.25);color:rgba(255,255,255,.75);
+    font-family:'Nunito';font-weight:900;text-transform:uppercase;letter-spacing:.05em;
+    border-radius:999px;padding:11px 24px;cursor:pointer;font-size:.82rem;
+  }
+  .reset:hover{border-color:var(--pink);color:#fff;}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(120%);
+    background:linear-gradient(90deg,var(--orange),var(--pink));color:#fff;font-family:'Anton';
+    text-transform:uppercase;letter-spacing:.05em;font-size:1.3rem;padding:14px 28px;border-radius:999px;
+    box-shadow:0 18px 40px -14px rgba(255,46,134,.8);transition:transform .5s cubic-bezier(.34,1.4,.5,1);z-index:50;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+  @media print{
+    body{background:#fff;}
+    .qnext,.reset,.editnote,.footer{display:none;}
+    .hero,.scorepanel,.believe{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="eyebrow">Class of 2032 · Forward / Center</p>
+    <div class="namewrap">
+      <h1 class="name" id="name" contenteditable="true" spellcheck="false">Kayla</h1><span class="apos">'S</span>
+    </div>
+    <p class="subtitle">Training Chart</p>
+    <p class="editnote">✎ tap your name to change it</p>
+
+    <div class="qcard">
+      <span class="qmark">&ldquo;</span>
+      <div class="qtext" id="qtext"></div>
+      <div class="qauthor" id="qauthor"></div>
+      <button class="qnext" id="qnext">Next →</button>
+    </div>
+  </header>
+
+  <!-- SCOREBOARD -->
+  <div class="scorepanel" style="margin-top:16px;">
+    <div class="scoretop">
+      <div style="display:flex;align-items:flex-end;gap:14px;">
+        <div class="bignum" id="weekPts">0<small>/75</small></div>
+        <div class="boardlabel">This Week's<br>Points<span id="dayCount">0 of 7 days logged</span></div>
+      </div>
+      <div class="goalstate" id="goalState">Weekly goal:<br><b>75 points</b></div>
+    </div>
+    <div class="meter"><div class="meterfill" id="meterFill"></div><div class="goalflag"></div></div>
+  </div>
+
+  <!-- SKILL DAYS -->
+  <section>
+    <div class="sechead"><span class="dot" style="background:var(--skill);box-shadow:0 0 0 4px rgba(255,122,31,.25);"></span><h2>Skill Days</h2></div>
+    <p class="sechint">Monday · Wednesday · Friday — check off each drill as you finish it.</p>
+    <div class="grid three" id="skillDays"></div>
+  </section>
+
+  <!-- STRENGTH DAYS -->
+  <section>
+    <div class="sechead"><span class="dot" style="background:var(--strength);box-shadow:0 0 0 4px rgba(178,60,255,.25);"></span><h2>Strength Days</h2></div>
+    <p class="sechint">Saturday · Sunday — build the muscle that makes you unstoppable.</p>
+    <div class="grid two" id="strengthDays"></div>
+  </section>
+
+  <!-- POINTS TRACKER -->
+  <section>
+    <div class="sechead"><span class="dot"></span><h2>Score Yourself</h2></div>
+    <p class="sechint">Tap the dots 0–5 for each day. Hit <b style="color:#fff;">75+</b> for the week and you crushed it.</p>
+    <div class="trackcard">
+      <table class="track">
+        <thead>
+          <tr><th>Day</th><th>Effort</th><th>Focus</th><th>Finished</th><th>Attitude</th><th>Total</th></tr>
+        </thead>
+        <tbody id="trackBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <section>
+    <div class="sechead"><span class="dot" style="background:var(--gold);box-shadow:0 0 0 4px rgba(255,199,54,.25);"></span><h2>My Week</h2></div>
+    <div class="notecard">
+      <div class="notegrid">
+        <div class="note"><label>⭐ Best drill</label><input id="n_best" placeholder="What felt great?"></div>
+        <div class="note"><label>🔥 Hardest drill</label><input id="n_hard" placeholder="What pushed you?"></div>
+        <div class="note"><label>📈 Something I improved</label><input id="n_up" placeholder="Where did you level up?"></div>
+        <div class="note"><label><span class="em">→</span> Something to fix</label><input id="n_fix" placeholder="Next week's mission"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BELIEVE WALL -->
+  <section>
+    <div class="sechead"><span class="dot" style="background:var(--pink);"></span><h2>People Who Believe In You</h2></div>
+    <div class="believe">
+      <p class="chant">
+        <span>Stack it!</span><span>Lift it!</span><span>Paint it!</span><span>Frame it!</span><span>Stick it!</span>
+      </p>
+      <div class="wall" id="wall"></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <button class="reset" id="reset">↺ Start a new week</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Let's go! 🏀</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- DATA ----------
+  var skillDrills = [
+    {t:"Ball handling", s:"8–10 minutes"},
+    {t:"Midrange shooting", s:"5 spots × 10 makes"},
+    {t:"5 running shots", s:""},
+    {t:"5 pull-up jumpers", s:""},
+    {t:"Mikans + post moves", s:""},
+    {t:"Free throws", s:"10–20"}
+  ];
+  var saturday = [
+    {t:"Push-ups", s:"3 × 10–15"},
+    {t:"Core", s:"Plank 30s + dead bugs 10/side × 3"},
+    {t:"Band rows", s:"3 × 12"},
+    {t:"Band lateral walks", s:"2 × 20 steps"},
+    {t:"Box jumps", s:"3 × 5"},
+    {t:"Weighted jumps", s:"2 × 8"}
+  ];
+  var sunday = [
+    {t:"Pull-ups", s:"2–3 sets"},
+    {t:"Core", s:"Russian twists 20 + leg raises 10 × 3"},
+    {t:"Band chest press", s:"3 × 12"},
+    {t:"Band curls", s:"3 × 12"},
+    {t:"Explosive jumps", s:"3 × 6"},
+    {t:"Balance holds", s:"20s each leg"}
+  ];
+
+  var skillDayList = [
+    {key:"mon", label:"Monday", drills:skillDrills},
+    {key:"wed", label:"Wednesday", drills:skillDrills},
+    {key:"fri", label:"Friday", drills:skillDrills}
+  ];
+  var strengthDayList = [
+    {key:"sat", label:"Saturday", drills:saturday},
+    {key:"sun", label:"Sunday", drills:sunday}
+  ];
+  var trackDays = [
+    {key:"mon",label:"Mon"},{key:"tue",label:"Tue"},{key:"wed",label:"Wed"},
+    {key:"thu",label:"Thu"},{key:"fri",label:"Fri"},{key:"sat",label:"Sat"},{key:"sun",label:"Sun"}
+  ];
+  var scoreCats = ["effort","focus","completion","attitude"];
+
+  var quotes = [
+    {t:"Be true to yourself. All of our journeys are going to be different. Don't let anyone shake you from your goals or dreams.", a:"A'ja Wilson"},
+    {t:"These times you get up early and you work hard — that is actually the dream.", a:"Kobe Bryant"},
+    {t:"I am doing all I can to be successful so God can do all I can't.", a:"Paige Bueckers"},
+    {t:"Nothing is given. Everything is earned.", a:"LeBron James"},
+    {t:"Enjoy and fall in love with the process.", a:""},
+    {t:"Condition yourself to do the hard things. Put in the time, effort and energy even when you don't have it. Get comfortable with the uncomfortable, and you'll do things you never thought you could.", a:"Justin Smoak"}
+  ];
+
+  var believeQuotes = [
+    {t:"I pray this makes her want to work harder. Once we get her some muscle she will be unstoppable.", a:"Coach Vest"},
+    {t:"It was a pleasure to coach you. Continue to grow your greatness. I see you.", a:"Coach Boykins"},
+    {t:"She is special!", a:"Aunt Carlesha"},
+    {t:"You are doing a great job and I am so proud of you. Keep working on your guard skills — they will come in handy.", a:"Aunt Rene"},
+    {t:"That's my girl. I love her. Amazing. Tell her keep working!", a:"Aunt MiMi"},
+    {t:"You have the potential — but that means you haven't done it yet. Talent is nothing without the work to back it up. I love you.", a:"Handsome Daddy"},
+    {t:"God has given you a gift — not just for basketball, volleyball or track, but to bring people together and change lives. Right now you have the authority to set the path for your life. God has a plan for you.", a:"Uncle Jon"}
+  ];
+
+  // ---------- STATE ----------
+  var DEFAULT = {name:"Kayla", checks:{}, scores:{}, notes:{best:"",hard:"",up:"",fix:""}};
+  var state = JSON.parse(JSON.stringify(DEFAULT));
+  var hasStorage = (typeof window.storage !== "undefined");
+  var reachedGoal = false;
+
+  function save(){
+    if(!hasStorage) return;
+    try{ window.storage.set("trainingChart", JSON.stringify(state), false); }catch(e){}
+  }
+  function load(cb){
+    if(!hasStorage){ cb(); return; }
+    window.storage.get("trainingChart", false).then(function(r){
+      if(r && r.value){
+        try{ var s = JSON.parse(r.value); state = Object.assign(JSON.parse(JSON.stringify(DEFAULT)), s); }catch(e){}
+      }
+      cb();
+    }).catch(function(){ cb(); });
+  }
+
+  // ---------- HELPERS ----------
+  function el(tag, cls, html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+  var checkSvg = '<svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg>';
+
+  // ---------- RENDER DAY CARDS ----------
+  function renderDayCard(day, isStrength){
+    var card = el("div","card"+(isStrength?" strength":""));
+    card.appendChild(el("span","cardtag", (isStrength?"🏋 Strength":"🏀 Skill Work")));
+    card.appendChild(el("div","cardday",day.label));
+    var prog = el("div","cardprog");
+    card.appendChild(prog);
+    var ul = el("ul","drills");
+    day.drills.forEach(function(d,i){
+      var id = day.key+"-"+i;
+      var li = el("li");
+      var btn = el("button","drill");
+      btn.type="button";
+      var box = el("span","box", checkSvg);
+      var txt = el("span","dtext", d.t + (d.s? "<small>"+d.s+"</small>":""));
+      btn.appendChild(box); btn.appendChild(txt);
+      if(state.checks[id]) btn.classList.add("done");
+      btn.addEventListener("click", function(){
+        state.checks[id] = !state.checks[id];
+        btn.classList.toggle("done", state.checks[id]);
+        updateProg(day, prog);
+        save();
+      });
+      li.appendChild(btn); ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    updateProg(day, prog);
+    return card;
+  }
+  function updateProg(day, prog){
+    var done=0; day.drills.forEach(function(d,i){ if(state.checks[day.key+"-"+i]) done++; });
+    prog.innerHTML = "<b>"+done+"</b> of "+day.drills.length+" done";
+  }
+
+  var sc = document.getElementById("skillDays");
+  skillDayList.forEach(function(d){ sc.appendChild(renderDayCard(d,false)); });
+  var st = document.getElementById("strengthDays");
+  strengthDayList.forEach(function(d){ st.appendChild(renderDayCard(d,true)); });
+
+  // ---------- RENDER TRACKER ----------
+  var trackBody = document.getElementById("trackBody");
+  function dayScoreObj(key){
+    if(!state.scores[key]) state.scores[key]={effort:0,focus:0,completion:0,attitude:0};
+    return state.scores[key];
+  }
+  function renderTracker(){
+    trackBody.innerHTML="";
+    trackDays.forEach(function(day){
+      var tr = el("tr");
+      tr.appendChild(el("th",null,day.label));
+      var sObj = dayScoreObj(day.key);
+      scoreCats.forEach(function(cat){
+        var td = el("td");
+        var pips = el("div","pips");
+        for(var v=1; v<=5; v++){
+          (function(val){
+            var p = el("button","pip"); p.type="button"; p.setAttribute("aria-label",cat+" "+val);
+            if(sObj[cat] >= val) p.classList.add("on");
+            p.addEventListener("click", function(){
+              sObj[cat] = (sObj[cat]===val ? val-1 : val);
+              renderTracker(); updateBoard(); save();
+            });
+            pips.appendChild(p);
+          })(v);
+        }
+        td.appendChild(pips); tr.appendChild(td);
+      });
+      var tot = sObj.effort+sObj.focus+sObj.completion+sObj.attitude;
+      tr.appendChild(el("td","daytot", tot+"<small>/20</small>"));
+      trackBody.appendChild(tr);
+    });
+  }
+
+  // ---------- SCOREBOARD ----------
+  var weekPtsEl=document.getElementById("weekPts");
+  var dayCountEl=document.getElementById("dayCount");
+  var meterFill=document.getElementById("meterFill");
+  var goalState=document.getElementById("goalState");
+  function updateBoard(){
+    var total=0, logged=0;
+    trackDays.forEach(function(day){
+      var s=state.scores[day.key];
+      if(s){ var t=s.effort+s.focus+s.completion+s.attitude; total+=t; if(t>0)logged++; }
+    });
+    weekPtsEl.innerHTML = total + "<small>/75</small>";
+    dayCountEl.textContent = logged + " of 7 days logged";
+    var pct = Math.min(100, (total/75)*100);
+    meterFill.style.width = pct+"%";
+    if(total>=75){
+      goalState.innerHTML = "🏆 Goal crushed!<br><b>"+total+" points</b>";
+      if(!reachedGoal){ reachedGoal=true; toast("Goal crushed! 🏆 75+"); }
+    } else {
+      goalState.innerHTML = "Weekly goal:<br><b>"+(75-total)+" to go</b>";
+      reachedGoal=false;
+    }
+  }
+
+  // ---------- QUOTES ----------
+  var qi=Math.floor(Math.random()*quotes.length);
+  var qtext=document.getElementById("qtext"), qauthor=document.getElementById("qauthor");
+  function showQuote(){
+    qtext.style.opacity=0; qauthor.style.opacity=0;
+    setTimeout(function(){
+      var q=quotes[qi];
+      qtext.textContent=q.t;
+      qauthor.textContent = q.a ? "— "+q.a : "";
+      qtext.style.opacity=1; qauthor.style.opacity=1;
+    },180);
+  }
+  document.getElementById("qnext").addEventListener("click",function(){
+    qi=(qi+1)%quotes.length; showQuote();
+  });
+
+  // ---------- BELIEVE WALL ----------
+  var wall=document.getElementById("wall");
+  believeQuotes.forEach(function(q){
+    var d=el("div","believeq");
+    d.innerHTML="<p>"+q.t+"<span class='who'>— "+q.a+"</span></p>";
+    wall.appendChild(d);
+  });
+
+  // ---------- NAME + NOTES ----------
+  var nameEl=document.getElementById("name");
+  nameEl.addEventListener("blur",function(){
+    var v=nameEl.textContent.trim().replace(/\s+/g," ").slice(0,16);
+    if(!v){ v="Kayla"; nameEl.textContent=v; }
+    state.name=v; save();
+  });
+  nameEl.addEventListener("keydown",function(e){ if(e.key==="Enter"){e.preventDefault();nameEl.blur();} });
+
+  var noteMap={n_best:"best",n_hard:"hard",n_up:"up",n_fix:"fix"};
+  Object.keys(noteMap).forEach(function(id){
+    var input=document.getElementById(id);
+    input.addEventListener("input",function(){ state.notes[noteMap[id]]=input.value; save(); });
+  });
+
+  // ---------- TOAST ----------
+  var toastEl=document.getElementById("toast"), toastTimer;
+  function toast(msg){
+    toastEl.textContent=msg; toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toastEl.classList.remove("show"); },2600);
+  }
+
+  // ---------- RESET ----------
+  document.getElementById("reset").addEventListener("click",function(){
+    if(!confirm("Start a fresh week? This clears your checkmarks, scores, and notes (your name stays).")) return;
+    var keepName=state.name;
+    state=JSON.parse(JSON.stringify(DEFAULT)); state.name=keepName;
+    reachedGoal=false;
+    hydrate(); save();
+    toast("Fresh week — let's work! 🏀");
+  });
+
+  // ---------- HYDRATE FROM STATE ----------
+  function hydrate(){
+    nameEl.textContent = state.name || "Kayla";
+    document.getElementById("n_best").value=state.notes.best||"";
+    document.getElementById("n_hard").value=state.notes.hard||"";
+    document.getElementById("n_up").value=state.notes.up||"";
+    document.getElementById("n_fix").value=state.notes.fix||"";
+    // re-render day cards to reflect checks
+    sc.innerHTML=""; skillDayList.forEach(function(d){ sc.appendChild(renderDayCard(d,false)); });
+    st.innerHTML=""; strengthDayList.forEach(function(d){ st.appendChild(renderDayCard(d,true)); });
+    renderTracker(); updateBoard();
+  }
+
+  // ---------- INIT ----------
+  showQuote();
+  load(function(){ hydrate(); });
+
+})();
+</script>
+</body>
+</html>
