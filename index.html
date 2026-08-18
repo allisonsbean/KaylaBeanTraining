@@ -256,6 +256,36 @@
   }
   .toast.show{transform:translateX(-50%) translateY(0);}
 
+  .carddate{font-weight:800;font-size:.82rem;color:var(--muted);margin:-2px 0 8px;}
+  .card.today{outline:3px solid var(--gold);outline-offset:2px;}
+  .todaytag{display:inline-block;margin-left:8px;background:var(--gold);color:#3a2a00;font-family:'Nunito';font-weight:900;font-size:.58rem;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em;vertical-align:middle;}
+  table.track tbody th small{display:block;font-family:'Nunito';font-weight:800;font-size:.66rem;color:var(--muted);letter-spacing:0;text-transform:none;margin-top:1px;}
+  table.track tbody tr.todayrow{background:rgba(255,122,31,.09);}
+  table.track tbody tr.todayrow th{color:var(--pink);}
+  .weekrange{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;font-size:.9rem;margin:0 2px 14px;}
+  .weekrange b{color:var(--gold);}
+  .goaledit{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;}
+  .goallabel{font-family:'Nunito';font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;color:rgba(255,255,255,.55);margin-right:2px;}
+  .gbtn{width:34px;height:34px;border-radius:10px;border:none;cursor:pointer;background:rgba(255,255,255,.12);color:#fff;font-family:'Anton',sans-serif;font-size:1.4rem;line-height:1;display:flex;align-items:center;justify-content:center;}
+  .gbtn:hover{background:rgba(255,255,255,.22);}
+  .gbtn:active{transform:translateY(1px);}
+  .gval{font-family:'Anton',sans-serif;font-size:1.5rem;color:var(--gold);min-width:2.6ch;text-align:center;}
+  .bignum.alt{color:#fff;}
+  .meterfill.alt{background:linear-gradient(90deg,var(--strength),var(--gold));box-shadow:0 0 18px rgba(255,199,54,.5);}
+  .weekbreak{margin-top:16px;display:flex;flex-direction:column;gap:8px;}
+  .wbrow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:9px 14px;}
+  .wbrow .wblabel{font-weight:800;color:#fff;font-size:.88rem;}
+  .wbrow .wbpts{font-family:'Anton',sans-serif;color:var(--gold);font-size:1.15rem;}
+  .wbrow.now{border-color:rgba(255,199,54,.5);background:rgba(255,199,54,.08);}
+  .wbempty{color:rgba(255,255,255,.5);font-weight:700;font-size:.85rem;padding:4px 2px;}
+  .bcard{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 22px 46px;min-height:104px;display:flex;flex-direction:column;justify-content:center;}
+  .btext{color:#fff;font-weight:800;font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.4;transition:opacity .4s;}
+  .bwho{color:var(--gold);font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;margin-top:10px;transition:opacity .4s;}
+  .reportbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;}
+  .rbtn{cursor:pointer;font-family:'Nunito',sans-serif;font-weight:900;border-radius:12px;padding:13px 22px;font-size:.95rem;background:var(--panel-2);color:var(--ink);border:2px solid var(--line);}
+  .rbtn:hover{border-color:var(--orange);}
+  .rbtn.primary{background:linear-gradient(90deg,var(--orange),var(--pink));color:#fff;border:2px solid transparent;box-shadow:0 10px 24px -10px rgba(255,46,134,.8);}
+  .rbtn:active{transform:translateY(1px);}
   @media(prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important;}
   }
@@ -271,7 +301,7 @@
 
   <!-- HERO -->
   <header class="hero">
-    <p class="eyebrow">Class of 2032 · Forward / Center</p>
+    <p class="eyebrow">Class of 2032</p>
     <div class="namewrap">
       <h1 class="name" id="name" contenteditable="true" spellcheck="false">Kayla</h1><span class="apos">'S</span>
     </div>
@@ -286,7 +316,7 @@
     </div>
   </header>
 
-  <!-- SCOREBOARD -->
+  <!-- WEEKLY SCOREBOARD -->
   <div class="scorepanel" style="margin-top:16px;">
     <div class="scoretop">
       <div style="display:flex;align-items:flex-end;gap:14px;">
@@ -295,7 +325,32 @@
       </div>
       <div class="goalstate" id="goalState">Weekly goal:<br><b>75 points</b></div>
     </div>
-    <div class="meter"><div class="meterfill" id="meterFill"></div><div class="goalflag"></div></div>
+    <div class="meter"><div class="meterfill" id="meterFill"></div></div>
+    <div class="goaledit">
+      <span class="goallabel">Weekly goal</span>
+      <button class="gbtn" data-goal="week" data-d="-5" type="button">–</button>
+      <span class="gval" id="weekGoalVal">75</span>
+      <button class="gbtn" data-goal="week" data-d="5" type="button">+</button>
+    </div>
+  </div>
+
+  <!-- MONTHLY SCOREBOARD -->
+  <div class="scorepanel" style="margin-top:14px;">
+    <div class="scoretop">
+      <div style="display:flex;align-items:flex-end;gap:14px;">
+        <div class="bignum alt" id="monthPts">0<small>/300</small></div>
+        <div class="boardlabel">This Month<br><span id="monthName">—</span></div>
+      </div>
+      <div class="goalstate" id="monthGoalState">Monthly goal:<br><b>300 points</b></div>
+    </div>
+    <div class="meter"><div class="meterfill alt" id="monthMeter"></div></div>
+    <div class="goaledit">
+      <span class="goallabel">Monthly goal</span>
+      <button class="gbtn" data-goal="month" data-d="-25" type="button">–</button>
+      <span class="gval" id="monthGoalVal">300</span>
+      <button class="gbtn" data-goal="month" data-d="25" type="button">+</button>
+    </div>
+    <div class="weekbreak" id="weekBreak"></div>
   </div>
 
   <!-- SKILL DAYS -->
@@ -316,6 +371,7 @@
   <section>
     <div class="sechead"><span class="dot"></span><h2>Score Yourself</h2></div>
     <p class="sechint">Tap the dots 0–5 for each day. Hit <b style="color:#fff;">75+</b> for the week and you crushed it.</p>
+    <div class="weekrange" id="weekRange"></div>
     <div class="trackcard">
       <table class="track">
         <thead>
@@ -339,14 +395,34 @@
     </div>
   </section>
 
-  <!-- BELIEVE WALL -->
+  <!-- PEOPLE WHO BELIEVE IN YOU -->
   <section>
     <div class="sechead"><span class="dot" style="background:var(--pink);"></span><h2>People Who Believe In You</h2></div>
     <div class="believe">
       <p class="chant">
         <span>Stack it!</span><span>Lift it!</span><span>Paint it!</span><span>Frame it!</span><span>Stick it!</span>
       </p>
-      <div class="wall" id="wall"></div>
+      <div class="bcard">
+        <div class="btext" id="btext"></div>
+        <div class="bwho" id="bwho"></div>
+        <button class="qnext" id="bnext" type="button">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEND A REPORT -->
+  <section>
+    <div class="sechead"><span class="dot" style="background:var(--orange);box-shadow:0 0 0 4px rgba(255,122,31,.25);"></span><h2>Send a Report</h2></div>
+    <p class="sechint">Type the two emails once, then send this week and this month's progress to both of you anytime.</p>
+    <div class="notecard">
+      <div class="notegrid">
+        <div class="note"><label>📧 Email to you</label><input id="email_me" type="email" placeholder="you@email.com"></div>
+        <div class="note"><label>📧 Email to Dad</label><input id="email_dad" type="email" placeholder="dad@email.com"></div>
+      </div>
+      <div class="reportbtns">
+        <button class="rbtn primary" id="btnEmail" type="button">📤 Email the report</button>
+        <button class="rbtn" id="btnCopy" type="button">📋 Copy report</button>
+      </div>
     </div>
   </section>
 
@@ -389,18 +465,16 @@
   ];
 
   var skillDayList = [
-    {key:"mon", label:"Monday", drills:skillDrills},
-    {key:"wed", label:"Wednesday", drills:skillDrills},
-    {key:"fri", label:"Friday", drills:skillDrills}
+    {key:"mon", label:"Monday", dow:1, drills:skillDrills},
+    {key:"wed", label:"Wednesday", dow:3, drills:skillDrills},
+    {key:"fri", label:"Friday", dow:5, drills:skillDrills}
   ];
   var strengthDayList = [
-    {key:"sat", label:"Saturday", drills:saturday},
-    {key:"sun", label:"Sunday", drills:sunday}
+    {key:"sat", label:"Saturday", dow:6, drills:saturday},
+    {key:"sun", label:"Sunday", dow:0, drills:sunday}
   ];
-  var trackDays = [
-    {key:"mon",label:"Mon"},{key:"tue",label:"Tue"},{key:"wed",label:"Wed"},
-    {key:"thu",label:"Thu"},{key:"fri",label:"Fri"},{key:"sat",label:"Sat"},{key:"sun",label:"Sun"}
-  ];
+  var weekdayKeys = ["sun","mon","tue","wed","thu","fri","sat"];
+  var weekdayLabels = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   var scoreCats = ["effort","focus","completion","attitude"];
 
   var quotes = [
@@ -422,24 +496,57 @@
     {t:"God has given you a gift — not just for basketball, volleyball or track, but to bring people together and change lives. Right now you have the authority to set the path for your life. God has a plan for you.", a:"Uncle Jon"}
   ];
 
-  // ---------- STATE ----------
-  var DEFAULT = {name:"Kayla", checks:{}, scores:{}, notes:{best:"",hard:"",up:"",fix:""}};
+  // ---------- DATE HELPERS (live week, Sunday -> Saturday) ----------
+  function pad(n){ return (n<10?"0":"")+n; }
+  function midnight(d){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+  function ymd(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+  function addDays(d,n){ var x=midnight(d); x.setDate(x.getDate()+n); return x; }
+  function weekSunday(d){ var x=midnight(d); x.setDate(x.getDate()-x.getDay()); return x; }
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmtShort(d){ return MON[d.getMonth()]+" "+d.getDate(); }
+
+  var today = midnight(new Date());
+  var todayKey = ymd(today);
+  var weekStart = weekSunday(today);
+  var weekEnd = addDays(weekStart,6);
+  var currentWeekKey = ymd(weekStart);
+  var weekDates = []; for(var wi=0; wi<7; wi++) weekDates.push(addDays(weekStart,wi));
+
+  // ---------- STATE (one record per calendar week) ----------
+  function emptyWeek(){ return {checks:{}, scores:{}, notes:{best:"",hard:"",up:"",fix:""}}; }
+  var DEFAULT = {name:"Kayla", weeks:{}};
   var state = JSON.parse(JSON.stringify(DEFAULT));
-  var hasStorage = (typeof window.storage !== "undefined");
+  var STORE_KEY = "kaylaTrainingChart";
   var reachedGoal = false;
 
   function save(){
-    if(!hasStorage) return;
-    try{ window.storage.set("trainingChart", JSON.stringify(state), false); }catch(e){}
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
   }
   function load(cb){
-    if(!hasStorage){ cb(); return; }
-    window.storage.get("trainingChart", false).then(function(r){
-      if(r && r.value){
-        try{ var s = JSON.parse(r.value); state = Object.assign(JSON.parse(JSON.stringify(DEFAULT)), s); }catch(e){}
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(raw){
+        var s = JSON.parse(raw);
+        if(s && typeof s==="object"){
+          if(!s.weeks){
+            // migrate older single-week save into the current week
+            var mig = emptyWeek();
+            if(s.checks) mig.checks = s.checks;
+            if(s.scores) mig.scores = s.scores;
+            if(s.notes) mig.notes = Object.assign(mig.notes, s.notes);
+            state = {name:s.name||"Kayla", weeks:{}};
+            state.weeks[currentWeekKey] = mig;
+          } else {
+            state = {name:s.name||"Kayla", weeks:s.weeks||{}};
+          }
+        }
       }
-      cb();
-    }).catch(function(){ cb(); });
+    }catch(e){}
+    cb();
+  }
+  function wk(){
+    if(!state.weeks[currentWeekKey]) state.weeks[currentWeekKey]=emptyWeek();
+    return state.weeks[currentWeekKey];
   }
 
   // ---------- HELPERS ----------
@@ -448,9 +555,13 @@
 
   // ---------- RENDER DAY CARDS ----------
   function renderDayCard(day, isStrength){
-    var card = el("div","card"+(isStrength?" strength":""));
+    var d0 = weekDates[day.dow];
+    var isToday = ymd(d0)===todayKey;
+    var checks = wk().checks;
+    var card = el("div","card"+(isStrength?" strength":"")+(isToday?" today":""));
     card.appendChild(el("span","cardtag", (isStrength?"🏋 Strength":"🏀 Skill Work")));
-    card.appendChild(el("div","cardday",day.label));
+    card.appendChild(el("div","cardday", day.label + (isToday?"<span class='todaytag'>Today</span>":"")));
+    card.appendChild(el("div","carddate", fmtShort(d0)));
     var prog = el("div","cardprog");
     card.appendChild(prog);
     var ul = el("ul","drills");
@@ -462,10 +573,10 @@
       var box = el("span","box", checkSvg);
       var txt = el("span","dtext", d.t + (d.s? "<small>"+d.s+"</small>":""));
       btn.appendChild(box); btn.appendChild(txt);
-      if(state.checks[id]) btn.classList.add("done");
+      if(checks[id]) btn.classList.add("done");
       btn.addEventListener("click", function(){
-        state.checks[id] = !state.checks[id];
-        btn.classList.toggle("done", state.checks[id]);
+        checks[id] = !checks[id];
+        btn.classList.toggle("done", checks[id]);
         updateProg(day, prog);
         save();
       });
@@ -476,47 +587,50 @@
     return card;
   }
   function updateProg(day, prog){
-    var done=0; day.drills.forEach(function(d,i){ if(state.checks[day.key+"-"+i]) done++; });
+    var checks = wk().checks, done=0;
+    day.drills.forEach(function(d,i){ if(checks[day.key+"-"+i]) done++; });
     prog.innerHTML = "<b>"+done+"</b> of "+day.drills.length+" done";
   }
 
   var sc = document.getElementById("skillDays");
-  skillDayList.forEach(function(d){ sc.appendChild(renderDayCard(d,false)); });
   var st = document.getElementById("strengthDays");
-  strengthDayList.forEach(function(d){ st.appendChild(renderDayCard(d,true)); });
 
   // ---------- RENDER TRACKER ----------
   var trackBody = document.getElementById("trackBody");
   function dayScoreObj(key){
-    if(!state.scores[key]) state.scores[key]={effort:0,focus:0,completion:0,attitude:0};
-    return state.scores[key];
+    var s = wk().scores;
+    if(!s[key]) s[key]={effort:0,focus:0,completion:0,attitude:0};
+    return s[key];
   }
   function renderTracker(){
     trackBody.innerHTML="";
-    trackDays.forEach(function(day){
-      var tr = el("tr");
-      tr.appendChild(el("th",null,day.label));
-      var sObj = dayScoreObj(day.key);
-      scoreCats.forEach(function(cat){
-        var td = el("td");
-        var pips = el("div","pips");
-        for(var v=1; v<=5; v++){
-          (function(val){
-            var p = el("button","pip"); p.type="button"; p.setAttribute("aria-label",cat+" "+val);
-            if(sObj[cat] >= val) p.classList.add("on");
-            p.addEventListener("click", function(){
-              sObj[cat] = (sObj[cat]===val ? val-1 : val);
-              renderTracker(); updateBoard(); save();
-            });
-            pips.appendChild(p);
-          })(v);
-        }
-        td.appendChild(pips); tr.appendChild(td);
-      });
-      var tot = sObj.effort+sObj.focus+sObj.completion+sObj.attitude;
-      tr.appendChild(el("td","daytot", tot+"<small>/20</small>"));
-      trackBody.appendChild(tr);
-    });
+    for(var idx=0; idx<7; idx++){
+      (function(i){
+        var key = weekdayKeys[i], d0 = weekDates[i], isToday = ymd(d0)===todayKey;
+        var tr = el("tr"); if(isToday) tr.className="todayrow";
+        tr.appendChild(el("th",null, weekdayLabels[i] + "<small>"+fmtShort(d0)+"</small>"));
+        var sObj = dayScoreObj(key);
+        scoreCats.forEach(function(cat){
+          var td = el("td");
+          var pips = el("div","pips");
+          for(var v=1; v<=5; v++){
+            (function(val){
+              var p = el("button","pip"); p.type="button"; p.setAttribute("aria-label",cat+" "+val);
+              if(sObj[cat] >= val) p.classList.add("on");
+              p.addEventListener("click", function(){
+                sObj[cat] = (sObj[cat]===val ? val-1 : val);
+                renderTracker(); updateBoard(); save();
+              });
+              pips.appendChild(p);
+            })(v);
+          }
+          td.appendChild(pips); tr.appendChild(td);
+        });
+        var tot = sObj.effort+sObj.focus+sObj.completion+sObj.attitude;
+        tr.appendChild(el("td","daytot", tot+"<small>/20</small>"));
+        trackBody.appendChild(tr);
+      })(idx);
+    }
   }
 
   // ---------- SCOREBOARD ----------
@@ -524,22 +638,71 @@
   var dayCountEl=document.getElementById("dayCount");
   var meterFill=document.getElementById("meterFill");
   var goalState=document.getElementById("goalState");
+  var weekRangeEl=document.getElementById("weekRange");
+  function setWeekRange(){
+    if(weekRangeEl) weekRangeEl.innerHTML="🗓 Week of <b>"+fmtShort(weekStart)+" – "+fmtShort(weekEnd)+"</b>";
+  }
+  var MON_FULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var monthReached=false, silent=false;
   function updateBoard(){
-    var total=0, logged=0;
-    trackDays.forEach(function(day){
-      var s=state.scores[day.key];
+    var scores=wk().scores, total=0, logged=0;
+    weekdayKeys.forEach(function(key){
+      var s=scores[key];
       if(s){ var t=s.effort+s.focus+s.completion+s.attitude; total+=t; if(t>0)logged++; }
     });
-    weekPtsEl.innerHTML = total + "<small>/75</small>";
+    var goal=state.weekGoal;
+    weekPtsEl.innerHTML = total + "<small>/"+goal+"</small>";
     dayCountEl.textContent = logged + " of 7 days logged";
-    var pct = Math.min(100, (total/75)*100);
-    meterFill.style.width = pct+"%";
-    if(total>=75){
+    meterFill.style.width = Math.min(100,(total/goal)*100)+"%";
+    document.getElementById("weekGoalVal").textContent = goal;
+    if(total>=goal){
       goalState.innerHTML = "🏆 Goal crushed!<br><b>"+total+" points</b>";
-      if(!reachedGoal){ reachedGoal=true; toast("Goal crushed! 🏆 75+"); }
+      if(!reachedGoal){ reachedGoal=true; if(!silent) toast("Weekly goal crushed! 🏆"); }
     } else {
-      goalState.innerHTML = "Weekly goal:<br><b>"+(75-total)+" to go</b>";
+      goalState.innerHTML = "Weekly goal:<br><b>"+(goal-total)+" to go</b>";
       reachedGoal=false;
+    }
+    updateMonth();
+  }
+
+  function updateMonth(){
+    var mo=today.getMonth(), yr=today.getFullYear(), total=0, buckets=[];
+    Object.keys(state.weeks).forEach(function(key){
+      var p=key.split("-"); var sun=new Date(+p[0],+p[1]-1,+p[2]);
+      var wsc=state.weeks[key].scores||{}, wpts=0;
+      for(var i=0;i<7;i++){
+        var s=wsc[weekdayKeys[i]];
+        if(s){
+          var dt=addDays(sun,i);
+          if(dt.getMonth()===mo && dt.getFullYear()===yr){ wpts += s.effort+s.focus+s.completion+s.attitude; }
+        }
+      }
+      if(wpts>0){ total+=wpts; buckets.push({sun:sun,pts:wpts,key:key}); }
+    });
+    var goal=state.monthGoal;
+    document.getElementById("monthPts").innerHTML = total + "<small>/"+goal+"</small>";
+    document.getElementById("monthName").textContent = MON_FULL[mo]+" "+yr;
+    document.getElementById("monthMeter").style.width = Math.min(100,(total/goal)*100)+"%";
+    document.getElementById("monthGoalVal").textContent = goal;
+    var mg=document.getElementById("monthGoalState");
+    if(total>=goal){
+      mg.innerHTML="🏆 Month crushed!<br><b>"+total+" points</b>";
+      if(!monthReached){ monthReached=true; if(!silent) toast("Monthly goal crushed! 🏆🏀"); }
+    } else {
+      mg.innerHTML="Monthly goal:<br><b>"+(goal-total)+" to go</b>";
+      monthReached=false;
+    }
+    buckets.sort(function(a,b){return a.sun-b.sun;});
+    var wb=document.getElementById("weekBreak"); wb.innerHTML="";
+    if(buckets.length===0){
+      wb.appendChild(el("div","wbempty","Log some scores and your weeks will stack up here."));
+    } else {
+      buckets.forEach(function(b){
+        var row=el("div","wbrow"+(b.key===currentWeekKey?" now":""));
+        row.appendChild(el("span","wblabel","Week of "+fmtShort(b.sun)));
+        row.appendChild(el("span","wbpts",b.pts+" pts"));
+        wb.appendChild(row);
+      });
     }
   }
 
@@ -555,17 +718,29 @@
       qtext.style.opacity=1; qauthor.style.opacity=1;
     },180);
   }
+  var qTimer;
+  function nextQuote(){ qi=(qi+1)%quotes.length; showQuote(); }
+  function cycleQuotes(){ clearInterval(qTimer); qTimer=setInterval(nextQuote, 7000); }
   document.getElementById("qnext").addEventListener("click",function(){
-    qi=(qi+1)%quotes.length; showQuote();
+    nextQuote(); cycleQuotes();
   });
 
-  // ---------- BELIEVE WALL ----------
-  var wall=document.getElementById("wall");
-  believeQuotes.forEach(function(q){
-    var d=el("div","believeq");
-    d.innerHTML="<p>"+q.t+"<span class='who'>— "+q.a+"</span></p>";
-    wall.appendChild(d);
-  });
+  // ---------- BELIEVE (rotating) ----------
+  var bi=Math.floor(Math.random()*believeQuotes.length);
+  var btext=document.getElementById("btext"), bwho=document.getElementById("bwho");
+  function showBelieve(){
+    btext.style.opacity=0; bwho.style.opacity=0;
+    setTimeout(function(){
+      var q=believeQuotes[bi];
+      btext.textContent=q.t;
+      bwho.textContent="— "+q.a;
+      btext.style.opacity=1; bwho.style.opacity=1;
+    },180);
+  }
+  var bTimer;
+  function nextBelieve(){ bi=(bi+1)%believeQuotes.length; showBelieve(); }
+  function cycleBelieve(){ clearInterval(bTimer); bTimer=setInterval(nextBelieve, 8000); }
+  document.getElementById("bnext").addEventListener("click",function(){ nextBelieve(); cycleBelieve(); });
 
   // ---------- NAME + NOTES ----------
   var nameEl=document.getElementById("name");
@@ -579,7 +754,90 @@
   var noteMap={n_best:"best",n_hard:"hard",n_up:"up",n_fix:"fix"};
   Object.keys(noteMap).forEach(function(id){
     var input=document.getElementById(id);
-    input.addEventListener("input",function(){ state.notes[noteMap[id]]=input.value; save(); });
+    input.addEventListener("input",function(){ wk().notes[noteMap[id]]=input.value; save(); });
+  });
+
+  // ---------- GOAL STEPPERS ----------
+  var gbtns=document.querySelectorAll(".gbtn");
+  gbtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var d=parseInt(btn.getAttribute("data-d"),10);
+      if(btn.getAttribute("data-goal")==="week"){ state.weekGoal=Math.max(5, state.weekGoal + d); }
+      else { state.monthGoal=Math.max(25, state.monthGoal + d); }
+      updateBoard(); save();
+    });
+  });
+
+  // ---------- REPORT ----------
+  var emailMeInput=document.getElementById("email_me");
+  var emailDadInput=document.getElementById("email_dad");
+  emailMeInput.addEventListener("input",function(){ state.emailMe=this.value.trim(); save(); });
+  emailDadInput.addEventListener("input",function(){ state.emailDad=this.value.trim(); save(); });
+
+  function buildReport(){
+    var L=[], nm=(state.name||"Kayla");
+    L.push(nm.toUpperCase()+"'S TRAINING REPORT");
+    L.push("Week of "+fmtShort(weekStart)+" – "+fmtShort(weekEnd));
+    L.push("");
+    var scores=wk().scores, wtot=0, logged=0;
+    weekdayKeys.forEach(function(k){ var s=scores[k]; if(s){ var t=s.effort+s.focus+s.completion+s.attitude; wtot+=t; if(t>0)logged++; } });
+    L.push("THIS WEEK: "+wtot+" of "+state.weekGoal+" points  ("+logged+" of 7 days logged)");
+    for(var i=0;i<7;i++){
+      var s=scores[weekdayKeys[i]];
+      var t=s?(s.effort+s.focus+s.completion+s.attitude):0;
+      L.push("  "+weekdayLabels[i]+" "+fmtShort(weekDates[i])+": "+t+"/20"+(s?(" (Effort "+s.effort+", Focus "+s.focus+", Finished "+s.completion+", Attitude "+s.attitude+")"):""));
+    }
+    L.push("");
+    L.push("DRILLS DONE THIS WEEK:");
+    skillDayList.concat(strengthDayList).forEach(function(day){
+      var checks=wk().checks, done=0;
+      day.drills.forEach(function(d,idx){ if(checks[day.key+"-"+idx]) done++; });
+      L.push("  "+day.label+": "+done+" of "+day.drills.length);
+    });
+    var n=wk().notes;
+    if(n.best||n.hard||n.up||n.fix){
+      L.push("");
+      L.push("HER NOTES:");
+      if(n.best) L.push("  Best drill: "+n.best);
+      if(n.hard) L.push("  Hardest drill: "+n.hard);
+      if(n.up)   L.push("  Improved: "+n.up);
+      if(n.fix)  L.push("  To fix: "+n.fix);
+    }
+    var mo=today.getMonth(), yr=today.getFullYear(), mtot=0, buckets=[];
+    Object.keys(state.weeks).forEach(function(key){
+      var p=key.split("-"); var sun=new Date(+p[0],+p[1]-1,+p[2]);
+      var wsc=state.weeks[key].scores||{}, wp=0;
+      for(var i=0;i<7;i++){ var s=wsc[weekdayKeys[i]]; if(s){ var dt=addDays(sun,i); if(dt.getMonth()===mo&&dt.getFullYear()===yr) wp+=s.effort+s.focus+s.completion+s.attitude; } }
+      if(wp>0){ mtot+=wp; buckets.push({sun:sun,pts:wp}); }
+    });
+    L.push("");
+    L.push(MON_FULL[mo].toUpperCase()+" "+yr+": "+mtot+" of "+state.monthGoal+" points");
+    buckets.sort(function(a,b){return a.sun-b.sun;});
+    buckets.forEach(function(b){ L.push("  Week of "+fmtShort(b.sun)+": "+b.pts+" pts"); });
+    L.push("");
+    L.push("Keep working. Get comfortable with the uncomfortable.");
+    return L.join("\n");
+  }
+
+  document.getElementById("btnEmail").addEventListener("click",function(){
+    var to=[state.emailMe,state.emailDad].filter(function(x){return x && x.length;}).join(",");
+    if(!to){ toast("Add an email address first"); emailMeInput.focus(); return; }
+    var subj=(state.name||"Kayla")+" Training Report — Week of "+fmtShort(weekStart);
+    var url="mailto:"+to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(buildReport());
+    window.location.href=url;
+  });
+
+  document.getElementById("btnCopy").addEventListener("click",function(){
+    var text=buildReport();
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta);
+      toast("Report copied 📋");
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast("Report copied 📋"); }, fallback);
+    } else { fallback(); }
   });
 
   // ---------- TOAST ----------
@@ -592,21 +850,26 @@
 
   // ---------- RESET ----------
   document.getElementById("reset").addEventListener("click",function(){
-    if(!confirm("Start a fresh week? This clears your checkmarks, scores, and notes (your name stays).")) return;
-    var keepName=state.name;
-    state=JSON.parse(JSON.stringify(DEFAULT)); state.name=keepName;
+    if(!confirm("Clear THIS week's checkmarks, scores, and notes? Your name and past weeks stay.")) return;
+    state.weeks[currentWeekKey]=emptyWeek();
     reachedGoal=false;
     hydrate(); save();
-    toast("Fresh week — let's work! 🏀");
+    toast("This week is fresh — let's work! 🏀");
   });
 
   // ---------- HYDRATE FROM STATE ----------
   function hydrate(){
+    if(typeof state.weekGoal!=="number" || state.weekGoal<5) state.weekGoal=75;
+    if(typeof state.monthGoal!=="number" || state.monthGoal<25) state.monthGoal=300;
     nameEl.textContent = state.name || "Kayla";
-    document.getElementById("n_best").value=state.notes.best||"";
-    document.getElementById("n_hard").value=state.notes.hard||"";
-    document.getElementById("n_up").value=state.notes.up||"";
-    document.getElementById("n_fix").value=state.notes.fix||"";
+    var n = wk().notes;
+    document.getElementById("n_best").value=n.best||"";
+    document.getElementById("n_hard").value=n.hard||"";
+    document.getElementById("n_up").value=n.up||"";
+    document.getElementById("n_fix").value=n.fix||"";
+    document.getElementById("email_me").value=state.emailMe||"";
+    document.getElementById("email_dad").value=state.emailDad||"";
+    setWeekRange();
     // re-render day cards to reflect checks
     sc.innerHTML=""; skillDayList.forEach(function(d){ sc.appendChild(renderDayCard(d,false)); });
     st.innerHTML=""; strengthDayList.forEach(function(d){ st.appendChild(renderDayCard(d,true)); });
@@ -615,7 +878,12 @@
 
   // ---------- INIT ----------
   showQuote();
+  cycleQuotes();
+  showBelieve();
+  cycleBelieve();
+  silent=true;
   load(function(){ hydrate(); });
+  silent=false;
 
 })();
 </script>
